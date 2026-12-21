@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support · FreshTrack Stores</title>
+    <meta name="description" content="Support for FreshTrack Stores" />
+    <link rel="icon" type="image/png" href="assets/app-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/app-icon.png" alt="" />
+          FreshTrack Stores
+        </a>
+        <nav class="nav">
+          <a href="privacy.html">Privacy</a>
+          <a class="btn btn-small" href="index.html#pilot">Request a pilot</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page wrap">
+      <a class="back" href="index.html">← FreshTrack Stores</a>
+      <h1>Support</h1>
+      <p class="meta">For store owners, managers, and staff using FreshTrack Stores.</p>
+
+      <p>
+        Email <a href="mailto:hello@freshtrackstores.com">hello@freshtrackstores.com</a>
+        <span data-phone-wrap>
+          or call <a data-phone hidden></a>
+        </span>.
+        Israel Adenisimi, Founder, answers these.
+      </p>
+
+      <h2>Request a pilot</h2>
+      <p>
+        Use <a href="index.html#pilot">Request a pilot</a> on the home page, or email the store name
+        and a good time to visit. The first 30 days are free.
+      </p>
+
+      <h2>Staff cannot join</h2>
+      <p>
+        Staff sign up in the app, then choose Join with code. The code is the 6-character staff code
+        in Settings → Invite staff. It is not the 8-character setup code used to create the store.
+      </p>
+
+      <h2>Camera will not scan</h2>
+      <p>
+        On the iPhone, open Settings → FreshTrack Stores → Camera and turn it on. You can also type
+        the barcode by hand.
+      </p>
+
+      <h2>Delete an account</h2>
+      <p>
+        In the app, go to Settings → Account → Delete account, then type DELETE to confirm. You do
+        not need to email us to delete an account.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        See the <a href="privacy.html">Privacy Policy</a>.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>FreshTrack Stores</span>
+        <span>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+
+    <script src="site.js"></script>
+    <script>
+      if (!(window.FRESHTRACK_PHONE || "").trim()) {
+        var wrap = document.querySelector("[data-phone-wrap]");
+        if (wrap) wrap.hidden = true;
+      }
+    </script>
+  </body>
+</html>

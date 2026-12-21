@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshTrack Stores · Stop losing money on expiring products</title>
+    <meta
+      name="description"
+      content="FreshTrack Stores helps grocery teams scan deliveries, log expiration dates, and get alerts before product expires. Free 30-day pilot."
+    />
+    <link rel="icon" type="image/png" href="assets/app-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/app-icon.png" alt="" />
+          FreshTrack Stores
+        </a>
+        <nav class="nav">
+          <a href="#how">How it works</a>
+          <a href="support.html">Support</a>
+          <a class="btn btn-small" href="#pilot">Request a pilot</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <p class="eyebrow">For grocery and convenience stores</p>
+        <h1>Stop losing money on expiring products</h1>
+        <p class="lede">
+          FreshTrack Stores is the iPhone app your team uses on the floor. Scan what comes in, keep
+          the dates, and walk what is about to expire before it becomes shrink.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#pilot">Request a pilot</a>
+        </div>
+        <p class="hero-note">Free for 30 days. No card. I set the store up with you.</p>
+      </section>
+
+      <section class="steps wrap" id="how">
+        <article class="step">
+          <span>01</span>
+          <h2>Scan at receiving</h2>
+          <p>Scan the barcode when the delivery hits the back room, or type it if the label is torn.</p>
+        </article>
+        <article class="step">
+          <span>02</span>
+          <h2>Log expiration dates</h2>
+          <p>Each batch keeps its own date, so a restock does not overwrite what is already on the shelf.</p>
+        </article>
+        <article class="step">
+          <span>03</span>
+          <h2>Get alerts before they expire</h2>
+          <p>The dashboard shows what is coming due. Staff resolve it: sold through, marked down, or pulled.</p>
+        </article>
+      </section>
+
+      <section class="shots wrap">
+        <h2>What the store sees</h2>
+        <p>Real screens from the app. Staff sign in there, not on this website.</p>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img
+              src="assets/dashboard.png"
+              alt="FreshTrack Stores dashboard showing expiring inventory and a delivery button"
+            />
+            <figcaption>Dashboard: what needs a walk today.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="assets/phone-dashboard.png"
+              alt="FreshTrack Stores on an iPhone, listing products and days left"
+            />
+            <figcaption>On the phone, next to the shelf.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="pilot wrap" id="pilot">
+        <div class="pilot-card">
+          <div>
+            <h2>Free 30-day pilot</h2>
+            <p>
+              Try it in your store for a month. I come set it up, your staff join with a code, and
+              you see whether the walks actually catch product.
+            </p>
+            <ul>
+              <li>No charge during the pilot</li>
+              <li>Same-day setup for the first store</li>
+              <li>We talk next steps after you have used it in the store</li>
+            </ul>
+          </div>
+          <form id="pilot-form">
+            <label>
+              Store name
+              <input name="store" autocomplete="organization" required />
+            </label>
+            <label>
+              Your name
+              <input name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Email or phone
+              <input name="contact" autocomplete="email" required />
+            </label>
+            <label>
+              Anything I should know
+              <textarea name="note" placeholder="City, number of stores, best time to call"></textarea>
+            </label>
+            <button class="btn" type="submit">Request a pilot</button>
+            <p class="form-note">Opens an email to hello@freshtrackstores.com. Nothing is stored on this site.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="founder wrap">
+        <div class="founder-card">
+          <div>
+            <h2>Israel Adenisimi</h2>
+            <p>Founder, FreshTrack Stores</p>
+          </div>
+          <ul class="contact-list">
+            <li><a data-phone hidden></a></li>
+            <li><a href="mailto:hello@freshtrackstores.com">hello@freshtrackstores.com</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>FreshTrack Stores</span>
+        <span>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="support.html">Support</a>
+        </span>
+      </div>
+    </footer>
+
+    <script src="site.js"></script>
+    <script>
+      document.getElementById("pilot-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var form = event.target;
+        var store = form.store.value.trim();
+        var name = form.name.value.trim();
+        var contact = form.contact.value.trim();
+        var note = form.note.value.trim();
+        var body =
+          "Pilot request%0D%0A%0D%0A" +
+          "Store: " + encodeURIComponent(store) + "%0D%0A" +
+          "Name: " + encodeURIComponent(name) + "%0D%0A" +
+          "Contact: " + encodeURIComponent(contact) + "%0D%0A" +
+          "Note: " + encodeURIComponent(note || "(none)");
+        window.location.href =
+          "mailto:hello@freshtrackstores.com?subject=" +
+          encodeURIComponent("Pilot request: " + store) +
+          "&body=" +
+          body;
+      });
+    </script>
+  </body>
+</html>
